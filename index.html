@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>TMOR</title>
+
+<style>
+body.light {
+    background: linear-gradient(135deg, #6679ce 0%, #764ba2 100%);
+    background-size: 400% 400%;
+    animation: gradientAnimation 15s ease infinite;
+    color:#333;
+}
+
+body.dark {
+    background: linear-gradient(135deg, #080c30 0%, #370f4e 100%);
+    background-size: 400% 400%;
+    animation: gradientAnimation 15s ease infinite;
+    color:#f0f0f0;
+}
+body.shadow {
+    background: radial-gradient(circle at top, #400000 0%, #000000 70%);
+    background-size: 200% 200%;
+    animation: gradientAnimation 20s ease infinite;
+    color: #ffcccc;
+}
+body.shadow .container,
+body.shadow .form-box {
+    background: rgba(20, 0, 0, 0.75);
+    color: #ffdddd;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.35);
+}
+body.shadow .menu-card:hover {
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.6);
+}
+
+body.green {
+    background: radial-gradient(circle at top, #074000 0%, #000801 70%);
+    background-size: 200% 200%;
+    animation: gradientAnimation 20s ease infinite;
+    color: #ffcccc;
+}
+body.green .container,
+body.green .form-box {
+    background: rgba(0, 40, 0, 0.75);
+    color: #ccffcc;
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.35);
+}
+body.green .menu-card:hover {
+    box-shadow: 0 0 25px rgba(0, 255, 120, 0.6);
+}
+
+@keyframes gradientAnimation {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container, .form-box {
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    width: 350px;
+    margin: 80px auto;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+body.light .container, body.light .form-box {
+    background: rgba(255,255,255,0.15);
+    color: #333;
+}
+
+body.dark .container, body.dark .form-box {
+    background: rgba(30,30,30,0.6);
+    color: #f0f0f0;
+}
+
+.form-box { display: none; }
+
+input, select {
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+body.dark input, body.dark select {
+    background: rgba(255,255,255,0.1);
+    color: #f0f0f0;
+}
+
+button {
+    background: linear-gradient(135deg,#667eea,#6b4094);
+    color:white;
+    border:none;
+    padding:12px 20px;
+    margin:10px;
+    border-radius:30px;
+    cursor:pointer;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.5);
+}
+button:active {
+    transform: scale(0.97);
+    box-shadow: 0 4px 10px rgba(102, 126, 234, 0.35);
+}
+
+.logout {
+    background:#ff4d4d;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.logout:hover {
+    background: #ff1a1a;
+}
+.logout:hover {
+    background:#ff1a1a;
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(255, 0, 0, 0.4);
+}
+.logout:active {
+    transform: scale(0.97);
+    box-shadow: 0 4px 10px rgba(255, 0, 0, 0.3);
+}
+
+.menu-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+
+.menu-card {
+    background: rgba(255,255,255,0.15);
+    padding:20px;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+.menu-card {
+    background: rgba(255,255,255,0.15);
+    padding:20px;
+    border-radius:15px;
+    cursor:pointer;
+    transition: 
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+/* ✨ Effet au survol */
+.menu-card:hover {
+    transform: translateY(-6px) scale(1.03);
+    background: rgba(255,255,255,0.25);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+}
+
+/* 🎯 Effet clic */
+.menu-card:active {
+    transform: translateY(-2px) scale(0.98);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+}
+.menu-card {
+    position: relative;
+}
+
+/* Tooltip */
+.menu-card::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 110%;
+    left: 50%;
+    transform: translateX(-50%) scale(0.9);
+    background: rgba(0,0,0,0.75);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.menu-card:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+.menu-card:hover {
+    animation: glowPulse 1.8s infinite alternate;
+}
+
+@keyframes glowPulse {
+    0% {
+        box-shadow: 0 0 10px rgba(255,255,255,0.2);
+    }
+    100% {
+        box-shadow: 0 0 30px rgba(255,255,255,0.55);
+    }
+}
+body.shadow .menu-card:hover {
+    animation: glowRed 1.8s infinite alternate;
+}
+
+@keyframes glowRed {
+    from { box-shadow: 0 0 10px rgba(255,0,0,0.3); }
+    to   { box-shadow: 0 0 35px rgba(255,0,0,0.7); }
+}
+
+body.green .menu-card:hover {
+    animation: glowGreen 1.8s infinite alternate;
+}
+
+@keyframes glowGreen {
+    from { box-shadow: 0 0 10px rgba(0,255,120,0.3); }
+    to   { box-shadow: 0 0 35px rgba(0,255,120,0.7); }
+}
+
+.badge {
+    background: red;
+    color: white;
+    font-size: 12px;
+    padding: 2px 7px;
+    border-radius: 20px;
+    margin-left: 6px;
+}
+
+#snakeGame button {
+    position: relative;
+    z-index: 10;
+}
+
+.play-btn {
+    background: linear-gradient(135deg, #00c853, #00a844);
+}
+
+.play-btn:hover {
+    box-shadow: 0 8px 20px rgba(0, 255, 120, 0.6);
+}
+
+</style>
+</head>
+
+<body class="light">
+
+<div class="container" id="mainMenu">
+<h2>Bienvenue dans TMOR</h2>
+<button onclick="openLogin()">Connexion</button>
+<button onclick="openSignup()">Inscription</button>
+</div>
+
+<div id="login" class="form-box">
+<h3>Connexion</h3>
+<input id="loginUsername" placeholder="Nom d'utilisateur">
+<input id="loginPassword" type="password" placeholder="Mot de passe">
+<button onclick="loginUser()">Se connecter</button>
+</div>
+
+<div id="signup" class="form-box">
+<h3>Inscription</h3>
+<input id="username" placeholder="Nom d'utilisateur">
+<input id="email" type="email" placeholder="Adresse email">
+<input id="password" type="password" placeholder="Mot de passe">
+<button onclick="signupUser()">S'inscrire</button>
+</div>
+
+<div id="userMenu" class="container" style="display:none;">
+<h2 id="welcomeText"></h2>
+
+<div class="menu-grid">
+
+<div class="menu-card" data-tooltip="Voir et modifier le profil">
+👤 Profil
+<select onchange="handleProfileAction(this.value); this.selectedIndex=0;">
+    <option value="">-- Profil --</option>
+    <option value="view">Voir profil</option>
+    <option value="edit">Changer de pseudo</option>
+    <option value="password">Changer mot de passe</option>
+</select>
+<button class="logout" onclick="deleteAccount()">Supprimer le compte</button>
+</div>
+
+<div class="menu-card" data-tooltip="Changer le thème de l'interface">
+⚙️ Paramètres
+<select id="modeSelect" onchange="changeMode(this.value)">
+<option value="light">Light</option>
+<option value="dark">Dark</option>
+<option value="shadow">Shadow</option>
+<option value="green">green</option>
+</select>
+</div>
+
+<div class="menu-card" onclick="openDashboard()" data-tooltip="Voir les statistiques">
+📊 Dashboard
+</div>
+
+<div class="menu-card" onclick="openMessages()" data-tooltip="Messagerie interne">
+💬 Messages <span id="msgBadge" class="badge" style="display:none;"></span>
+</div>
+
+<button class="logout" onclick="logout()">Déconnexion</button>
+</div>
+
+<div style="display:flex; justify-content:right; padding-right: 40px; margin-top: -58px;">
+    <button class="play-btn" onclick="openGameMenu()">▶️ Play</button>
+</div>
+</div>
+
+<div id="editProfile" class="form-box">
+<h3>Éditer le profil</h3>
+<input id="editUsername">
+<button onclick="saveProfile()">Enregistrer</button>
+<button class="logout" onclick="cancelEdit()">Annuler</button>
+<textarea id="editBio" placeholder="Ta bio..." style="width:90%; height:60px;"></textarea>
+</div>
+
+<div id="changePassword" class="form-box">
+<h3>Changer le mot de passe</h3>
+
+<input id="oldPassword" type="password" placeholder="Ancien mot de passe">
+<input id="newPassword" type="password" placeholder="Nouveau mot de passe">
+
+<button onclick="savePassword()">Enregistrer</button>
+<button class="logout" onclick="cancelPassword()">Annuler</button>
+</div>
+
+<div id="viewProfile" class="form-box">
+<h3>Mon profil</h3>
+
+<p><strong>Pseudo :</strong> <span id="profileUsername"></span></p>
+<p><strong>Email :</strong> <span id="profileEmail"></span></p>
+<p><strong>Bio :</strong> <span id="profileBio"></span></p>
+<p id="welcomeBio" style="opacity:0.8; font-style:italic; margin-top:5px;"></p>
+<p><strong>Mot de passe :</strong> ********</p>
+
+<button onclick="closeProfile()">Fermer</button>
+</div>
+
+<div id="messagesBox" class="form-box">
+<h3>Messagerie</h3>
+
+<input id="msgTo" placeholder="Pseudo du destinataire">
+<textarea id="msgText" placeholder="Ton message..." style="width:90%; height:80px;"></textarea>
+<button onclick="sendMessage()">Envoyer</button>
+<button class="logout" onclick="closeMessages()">Fermer</button>
+
+<hr>
+
+<h4>Boîte de réception</h4>
+<div id="inboxMessages"></div>
+</div>
+
+<div id="dashboard" class="form-box">
+<h3>📊 Dashboard</h3>
+
+<p><strong>Utilisateur :</strong> <span id="dashUsername"></span></p>
+<p><strong>Email :</strong> <span id="dashEmail"></span></p>
+
+<hr>
+
+<p>📨 Messages reçus : <strong id="dashInbox"></strong></p>
+<p>📤 Messages envoyés : <strong id="dashSent"></strong></p>
+
+<hr>
+
+<p>📅 Dernière connexion : <strong id="dashLastLogin"></strong></p>
+<hr>
+<h4>📜 Activité récente</h4>
+<div id="activityLog"></div>
+
+<button onclick="closeDashboard()">Retour</button>
+</div>
+
+<div id="gameMenu" class="form-box">
+    <h3>🎮 Menu des jeux</h3>
+
+    <div class="menu-grid">
+        <div class="menu-card" onclick="launchGame('snake')">
+            🐍 Snake
+        </div>
+
+        <div class="menu-card" onclick="launchGame('memory')">
+            🧠 Memory
+        </div>
+
+        <div class="menu-card" onclick="launchGame('clicker')">
+            🖱️ Clicker
+        </div>
+
+        <div class="menu-card" onclick="launchGame('reaction')">
+           ⚡ Réflexes
+        </div>
+
+        <div class="menu-card" onclick="launchGame('coming')">
+            ❓ À venir
+        </div>
+    </div>
+
+    <button class="logout" onclick="closeGameMenu()">Retour</button>
+</div>
+
+<script>
+const mainMenu = document.getElementById("mainMenu");
+const loginBox = document.getElementById("login");
+const signupBox = document.getElementById("signup");
+const userMenu = document.getElementById("userMenu");
+const welcomeText = document.getElementById("welcomeText");
+
+let usersDB = JSON.parse(localStorage.getItem("usersDB")) || [];
+let messagesDB = JSON.parse(localStorage.getItem("messagesDB")) || [];
+let currentUser = localStorage.getItem("currentUser");
+let savedMode = localStorage.getItem("mode") || "light";
+
+document.body.className = savedMode;
+document.getElementById("modeSelect").value = savedMode;
+
+if(currentUser) showUserMenu(currentUser);
+
+function openLogin(){ loginBox.style.display="block"; signupBox.style.display="none"; }
+function openSignup(){ signupBox.style.display="block"; loginBox.style.display="none"; }
+
+function signupUser(){
+    const username = document.getElementById("username").value.trim();
+    const email = document.getElementById("email").value.trim();
+const password = document.getElementById("password").value;
+
+usersDB.push({ username, email, password });
+    localStorage.setItem("usersDB",JSON.stringify(usersDB));
+    localStorage.setItem("currentUser",username);
+    currentUser = username;
+    logActivity("Création du compte");
+    showUserMenu(username);
+}
+
+function loginUser(){
+    const username = document.getElementById("loginUsername").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    const user = usersDB.find(
+        u => u.username === username && u.password === password
+    );
+
+    if(!user){
+        alert("❌ Identifiants incorrects");
+        return;
+    }
+
+    localStorage.setItem("currentUser", username);
+    currentUser = username;
+    logActivity("Connexion au compte");
+    showUserMenu(username);
+}
+
+function showUserMenu(username){
+    localStorage.setItem("lastLogin_"+username, new Date().toLocaleString());
+    welcomeText.textContent="Bienvenue "+username+" 👨‍💻";
+    welcomeText.style.fontSize = "25px";
+    mainMenu.style.display="none";
+    loginBox.style.display="none";
+    signupBox.style.display="none";
+    userMenu.style.display="block";
+}
+
+function logout(){
+    localStorage.removeItem("currentUser");
+    userMenu.style.display="none";
+    mainMenu.style.display="block";
+}
+
+function changeMode(mode){
+    document.body.className = mode;
+    localStorage.setItem("mode",mode);
+    logActivity("Changement de thème : " + mode);
+}
+
+function deleteAccount(){
+    usersDB = usersDB.filter(u=>u.username!==currentUser);
+    localStorage.setItem("usersDB",JSON.stringify(usersDB));
+    logout();
+}
+
+function handleProfileAction(action){
+    if(action === "view"){
+        openProfile();
+    }
+
+    if(action === "edit"){
+        userMenu.style.display="none";
+        document.getElementById("editProfile").style.display="block";
+        document.getElementById("profileBio").textContent = user.bio || "Aucune bio";
+    }
+
+    if(action === "password"){
+        userMenu.style.display="none";
+        document.getElementById("changePassword").style.display="block";
+    }
+}
+
+function saveProfile(){
+    const newUsername = document.getElementById("editUsername").value.trim();
+    const newBio = document.getElementById("editBio").value;
+    if(!newUsername) return;
+
+    const user = usersDB.find(u=>u.username===currentUser);
+    user.username = newUsername;
+    user.bio = newBio;
+
+    localStorage.setItem("usersDB",JSON.stringify(usersDB));
+    localStorage.setItem("currentUser",newUsername);
+    currentUser = newUsername;
+
+    document.getElementById("editProfile").style.display="none";
+    showUserMenu(newUsername);
+}
+
+function cancelEdit(){
+    document.getElementById("editProfile").style.display="none";
+    userMenu.style.display="block";
+}
+
+function savePassword(){
+    const oldPwd = document.getElementById("oldPassword").value;
+    const newPwd = document.getElementById("newPassword").value;
+
+    if(!oldPwd || !newPwd){
+        alert("❌ Champs manquants");
+        return;
+    }
+
+    const user = usersDB.find(u => u.username === currentUser);
+    if(!user) return;
+
+    if(user.password !== oldPwd){
+        alert("❌ Ancien mot de passe incorrect");
+        return;
+    }
+
+    user.password = newPwd;
+    localStorage.setItem("usersDB", JSON.stringify(usersDB));
+
+    document.getElementById("changePassword").style.display = "none";
+    showUserMenu(currentUser);
+
+    alert("✅ Mot de passe modifié");
+}
+
+function cancelPassword(){
+    document.getElementById("changePassword").style.display = "none";
+    userMenu.style.display = "block";
+}
+
+function openProfile(){
+    const user = usersDB.find(u => u.username === currentUser);
+    if(!user) return;
+
+    document.getElementById("profileUsername").textContent = user.username;
+    document.getElementById("profileEmail").textContent = user.email || "Non renseigné";
+    document.getElementById("profileBio").textContent =
+        user.bio || "Aucune bio";
+
+    userMenu.style.display = "none";
+    document.getElementById("viewProfile").style.display = "block";
+}
+
+function closeProfile(){
+    document.getElementById("viewProfile").style.display = "none";
+    userMenu.style.display = "block";
+}
+
+function openMessages(){
+    userMenu.style.display = "none";
+    document.getElementById("messagesBox").style.display = "block";
+    loadInbox();
+}
+
+function loadInbox(){
+    const inbox = document.getElementById("inboxMessages");
+    inbox.innerHTML = "";
+
+    const myMessages = messagesDB.filter(m => m.to === currentUser);
+
+    myMessages.forEach(m => m.read = true);
+localStorage.setItem("messagesDB", JSON.stringify(messagesDB));
+updateMessageBadge();
+
+    if(myMessages.length === 0){
+        inbox.innerHTML = "<p>Aucun message</p>";
+        return;
+    }
+
+    myMessages.reverse().forEach(m => {
+        inbox.innerHTML += `
+            <div style="margin-bottom:10px; padding:10px; border-radius:10px; background:rgba(255,255,255,0.15)">
+                <strong>De :</strong> ${m.from}<br>
+                <small>${m.date}</small>
+                <p>${m.text}</p>
+            </div>
+        `;
+    });
+}
+
+function sendMessage(){
+    const to = document.getElementById("msgTo").value.trim();
+    const text = document.getElementById("msgText").value.trim();
+
+    if(!to || !text){
+        alert("❌ Champs manquants");
+        return;
+    }
+
+    if(!usersDB.some(u => u.username === to)){
+        alert("❌ Utilisateur introuvable");
+        return;
+    }
+
+    messagesDB.push({
+        from: currentUser,
+        to: to,
+        text: text,
+        date: new Date().toLocaleString(),
+        read: false
+    });
+    logActivity("Message envoyé à " + to);
+
+    localStorage.setItem("messagesDB", JSON.stringify(messagesDB));
+
+    document.getElementById("msgText").value = "Message envoyé !";
+    alert("✅ Message envoyé");
+}
+
+function closeMessages(){
+    document.getElementById("messagesBox").style.display = "none";
+    userMenu.style.display = "block";
+}
+
+function openDashboard(){
+    const user = usersDB.find(u => u.username === currentUser);
+    if(!user) return;
+
+    const inboxCount = messagesDB.filter(m => m.to === currentUser).length;
+    const sentCount = messagesDB.filter(m => m.from === currentUser).length;
+
+    document.getElementById("dashUsername").textContent = user.username;
+    document.getElementById("dashEmail").textContent = user.email || "Non renseigné";
+    document.getElementById("dashInbox").textContent = inboxCount;
+    document.getElementById("dashSent").textContent = sentCount;
+
+    let lastLogin = localStorage.getItem("lastLogin_"+currentUser);
+    if(!lastLogin){
+        lastLogin = new Date().toLocaleString();
+        localStorage.setItem("lastLogin_"+currentUser, lastLogin);
+    }
+    document.getElementById("dashLastLogin").textContent = lastLogin;
+    const history = JSON.parse(localStorage.getItem("activity_"+currentUser)) || [];
+const logBox = document.getElementById("activityLog");
+logBox.innerHTML = "";
+
+history.forEach(a => {
+    logBox.innerHTML += `<p>• ${a.text}<br><small>${a.date}</small></p>`;
+});
+
+    userMenu.style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+}
+
+function closeDashboard(){
+    document.getElementById("dashboard").style.display = "none";
+    userMenu.style.display = "block";
+}
+function updateMessageBadge(){
+    const unread = messagesDB.filter(
+        m => m.to === currentUser && !m.read
+    ).length;
+
+    const badge = document.getElementById("msgBadge");
+    if(!badge) return;
+
+    if(unread > 0){
+        badge.style.display = "inline-block";
+        badge.textContent = unread;
+    } else {
+        badge.style.display = "none";
+    }
+}
+
+function logActivity(text){
+    let history = JSON.parse(localStorage.getItem("activity_"+currentUser)) || [];
+    history.unshift({
+        text,
+        date: new Date().toLocaleString()
+    });
+    history = history.slice(0, 10); // max 10
+    localStorage.setItem("activity_"+currentUser, JSON.stringify(history));
+}
+
+function saveBio(){
+    const bio = document.getElementById("bioInput").value.trim();
+    if(!bio){
+        alert("❌ Bio vide");
+        return;
+    }
+
+    const user = usersDB.find(u => u.username === currentUser);
+    if(!user) return;
+
+    user.bio = bio;
+    localStorage.setItem("usersDB", JSON.stringify(usersDB));
+
+    alert("✅ Bio enregistrée");
+}
+
+function openGameMenu(){
+    userMenu.style.display = "none";
+    document.getElementById("gameMenu").style.display = "block";
+}
+
+function closeGameMenu(){
+    document.getElementById("gameMenu").style.display = "none";
+    userMenu.style.display = "block";
+}
+
+function launchGame(game){
+    if(game === "snake"){
+        document.getElementById("gameMenu").style.display = "none";
+        document.getElementById("snakeGame").style.display = "block";
+        startSnake();
+        return;
+    }
+
+    if(game === "clicker"){
+        startClicker();
+        return;
+    }
+
+    if(game === "memory"){
+    startMemory();
+    return;
+}
+
+    if(game === "reaction"){
+    startReaction();
+    return;
+}
+
+    alert("🎮 Jeu à venir !");
+}
+
+let snake, food, dir, score, snakeInterval;
+const box = 15;
+
+function startSnake(){
+    clearInterval(snakeInterval);
+    const canvas = document.getElementById("snakeCanvas");
+    const ctx = canvas.getContext("2d");
+
+    snake = [{x:150, y:150}];
+    food = randomFood();
+    dir = "RIGHT";
+    score = 0;
+    document.getElementById("snakeScore").textContent = score;
+
+    snakeInterval = setInterval(gameLoop, 100);
+
+    document.onkeydown = e => {
+        if(e.key === "ArrowUp" && dir !== "DOWN") dir = "UP";
+        if(e.key === "ArrowDown" && dir !== "UP") dir = "DOWN";
+        if(e.key === "ArrowLeft" && dir !== "RIGHT") dir = "LEFT";
+        if(e.key === "ArrowRight" && dir !== "LEFT") dir = "RIGHT";
+    };document.addEventListener("keydown", function escQuit(e){
+    if(e.key === "Escape"){
+        closeSnake();
+        document.removeEventListener("keydown", escQuit);
+    }
+});
+
+    function gameLoop(){
+        ctx.clearRect(0,0,300,300);
+
+        // nourriture
+        ctx.fillStyle = "lime";
+        ctx.fillRect(food.x, food.y, box, box);
+
+        // tête
+        let head = {...snake[0]};
+        if(dir === "UP") head.y -= box;
+        if(dir === "DOWN") head.y += box;
+        if(dir === "LEFT") head.x -= box;
+        if(dir === "RIGHT") head.x += box;
+
+        // collisions
+        if(head.x < 0 || head.y < 0 || head.x >= 300 || head.y >= 300 ||
+            snake.some(s => s.x === head.x && s.y === head.y)){
+            clearInterval(snakeInterval);
+            alert("💀 Game Over — Score : " + score);
+            return;
+        }
+
+        snake.unshift(head);
+
+        // manger
+        if(head.x === food.x && head.y === food.y){
+    score++;
+    document.getElementById("snakeScore").textContent = score;
+
+    const eatSound = document.getElementById("eatSound");
+    eatSound.currentTime = 0;
+    eatSound.play();
+
+    if(score % 5 === 0 && speed > 50){
+        speed -= 10;
+        clearInterval(snakeInterval);
+        snakeInterval = setInterval(gameLoop, speed);
+    }
+
+    food = randomFood();
+} else {
+    snake.pop();
+}
+
+        // dessin snake
+        ctx.fillStyle = "#00e676";
+        snake.forEach(s => ctx.fillRect(s.x, s.y, box, box));
+    }
+}
+
+function randomFood(){
+    return {
+        x: Math.floor(Math.random()*20)*box,
+        y: Math.floor(Math.random()*20)*box
+    };
+}
+
+function closeSnake(){
+    if(snakeInterval){
+        clearInterval(snakeInterval);
+        snakeInterval = null;
+    }
+
+    document.getElementById("snakeGame").style.display = "none";
+    document.getElementById("gameMenu").style.display = "block";
+}
+
+function gameOver(){
+    clearInterval(snakeInterval);
+    
+    document.getElementById("deadSound").play();
+
+    let best = localStorage.getItem("snakeBest") || 0;
+    if(score > best){
+        localStorage.setItem("snakeBest", score);
+        best = score;
+    }
+
+    setTimeout(() => {
+        alert(`💀 Game Over\nScore : ${score}\n🏆 Meilleur : ${best}`);
+        closeSnake();
+    }, 100);
+}
+
+let clickerScore = 0;
+let clickPower = 1;
+let autoClick = 0;
+
+let upgradeCost = 10;
+let autoCost = 25;
+let autoInterval = null;
+
+// LANCEMENT
+function startClicker(){
+    document.getElementById("gameMenu").style.display = "none";
+    document.getElementById("clickerGame").style.display = "block";
+
+    // chargement sauvegarde
+    clickerScore = Number(localStorage.getItem("clickerScore")) || 0;
+    clickPower = Number(localStorage.getItem("clickPower")) || 1;
+    autoClick = Number(localStorage.getItem("autoClick")) || 0;
+    upgradeCost = Number(localStorage.getItem("upgradeCost")) || 10;
+    autoCost = Number(localStorage.getItem("autoCost")) || 25;
+
+    updateClickerUI();
+
+    if(autoInterval) clearInterval(autoInterval);
+    autoInterval = setInterval(() => {
+        clickerScore += autoClick;
+        updateClickerUI();
+        saveClicker();
+    }, 1000);
+}
+
+// CLIQUE
+function clickerClick(){
+    clickerScore += clickPower;
+    updateClickerUI();
+    saveClicker();
+}
+
+// AMÉLIORATION CLIC
+function buyUpgrade(){
+    if(clickerScore < upgradeCost) return alert("❌ Pas assez de points");
+
+    clickerScore -= upgradeCost;
+    clickPower++;
+    upgradeCost = Math.floor(upgradeCost * 1.6);
+
+    updateClickerUI();
+    saveClicker();
+}
+
+// AUTO CLICK
+function buyAuto(){
+    if(clickerScore < autoCost) return alert("❌ Pas assez de points");
+
+    clickerScore -= autoCost;
+    autoClick++;
+    autoCost = Math.floor(autoCost * 1.7);
+
+    updateClickerUI();
+    saveClicker();
+}
+
+// UI
+function updateClickerUI(){
+    document.getElementById("clickerScore").textContent = clickerScore;
+    document.getElementById("clickerPerSec").textContent = autoClick;
+    document.getElementById("upgradeCost").textContent = upgradeCost;
+    document.getElementById("autoCost").textContent = autoCost;
+}
+
+// SAVE
+function saveClicker(){
+    localStorage.setItem("clickerScore", clickerScore);
+    localStorage.setItem("clickPower", clickPower);
+    localStorage.setItem("autoClick", autoClick);
+    localStorage.setItem("upgradeCost", upgradeCost);
+    localStorage.setItem("autoCost", autoCost);
+}
+
+// QUITTER
+function closeClicker(){
+    if(autoInterval){
+        clearInterval(autoInterval);
+        autoInterval = null;
+    }
+
+    document.getElementById("clickerGame").style.display = "none";
+    document.getElementById("gameMenu").style.display = "block";
+}
+
+let memoryCards = [];
+let flippedCards = [];
+let matchedPairs = 0;
+let moves = 0;
+
+const symbols = ["🍎","🍌","🍇","🍒","🍓","🍍","🥝","🍑"];
+
+// LANCER LE JEU
+function startMemory(){
+    document.getElementById("gameMenu").style.display = "none";
+    document.getElementById("memoryGame").style.display = "block";
+
+    memoryCards = [...symbols, ...symbols].sort(() => 0.5 - Math.random());
+    flippedCards = [];
+    matchedPairs = 0;
+    moves = 0;
+
+    document.getElementById("memoryMoves").textContent = moves;
+
+    const grid = document.getElementById("memoryGrid");
+    grid.innerHTML = "";
+
+    memoryCards.forEach((symbol, index) => {
+        const card = document.createElement("div");
+        card.textContent = "❓";
+        card.style.height = "55px";
+        card.style.fontSize = "28px";
+        card.style.display = "flex";
+        card.style.alignItems = "center";
+        card.style.justifyContent = "center";
+        card.style.cursor = "pointer";
+        card.style.borderRadius = "10px";
+        card.style.background = "rgba(255,255,255,0.2)";
+
+        card.onclick = () => flipCard(card, symbol, index);
+        grid.appendChild(card);
+    });
+}
+
+// RETOURNER CARTE
+function flipCard(card, symbol, index){
+    if(flippedCards.length === 2) return;
+    if(card.classList.contains("matched")) return;
+
+    card.textContent = symbol;
+    flippedCards.push({ card, symbol, index });
+
+    if(flippedCards.length === 2){
+        moves++;
+        document.getElementById("memoryMoves").textContent = moves;
+
+        setTimeout(checkMatch, 600);
+    }
+}
+
+// VÉRIFIER PAIRE
+function checkMatch(){
+    const [a, b] = flippedCards;
+
+    if(a.symbol === b.symbol){
+        a.card.classList.add("matched");
+        b.card.classList.add("matched");
+        matchedPairs++;
+
+        if(matchedPairs === symbols.length){
+            setTimeout(() => {
+                alert("🎉 Bravo ! Terminé en " + moves + " coups");
+                closeMemory();
+            }, 300);
+        }
+    } else {
+        a.card.textContent = "❓";
+        b.card.textContent = "❓";
+    }
+
+    flippedCards = [];
+}
+
+// QUITTER
+function closeMemory(){
+    document.getElementById("memoryGame").style.display = "none";
+    document.getElementById("gameMenu").style.display = "block";
+}
+
+let reactionStart = 0;
+let reactionTimeout = null;
+let waiting = false;
+let canClick = false;
+
+function startReaction(){
+    // 🔥 reset propre
+    clearTimeout(reactionTimeout);
+    reactionTimeout = null;
+
+    const btn = document.getElementById("reactionBtn");
+
+    document.getElementById("gameMenu").style.display = "none";
+    document.getElementById("reactionGame").style.display = "block";
+
+    btn.disabled = false;
+    btn.style.background = "#999";
+    btn.textContent = "Attends...";
+
+    document.getElementById("reactionStatus").textContent = "Prépare-toi...";
+    document.getElementById("reactionTime").textContent = "--";
+
+    waiting = true;
+    canClick = false;
+
+    const delay = Math.random() * 3000 + 1000;
+
+    reactionTimeout = setTimeout(() => {
+        btn.style.background = "#00c853";
+        btn.textContent = "CLIQUE !";
+        document.getElementById("reactionStatus").textContent = "MAINTENANT !";
+
+        reactionStart = Date.now();
+        waiting = false;
+        canClick = true;
+    }, delay);
+
+    const best = localStorage.getItem("reactionBest_"+currentUser);
+    document.getElementById("reactionBest").textContent = best || "--";
+}
+
+function reactionClick(){
+    const btn = document.getElementById("reactionBtn");
+
+    // ❌ CLIC TROP TÔT
+    if(waiting){
+        clearTimeout(reactionTimeout);
+        reactionTimeout = null;
+
+        btn.disabled = true;
+        btn.style.background = "#d32f2f"; // rouge
+        btn.textContent = "Trop tôt ❌";
+
+        document.getElementById("reactionStatus").textContent = "Trop tôt ❌";
+        canClick = false;
+        waiting = false;
+        return;
+    }
+
+    // ❌ clic interdit
+    if(!canClick) return;
+
+    // ✅ BON CLIC
+    canClick = false;
+    waiting = false;
+
+    btn.disabled = true;
+
+    const time = Date.now() - reactionStart;
+    document.getElementById("reactionTime").textContent = time;
+
+    const key = "reactionBest_"+currentUser;
+    const best = localStorage.getItem(key);
+
+    if(!best || time < best){
+        localStorage.setItem(key, time);
+        document.getElementById("reactionBest").textContent = time;
+    }
+
+    btn.textContent = "Terminé";
+    btn.style.background = "#555";
+    document.getElementById("reactionStatus").textContent = "Bien joué 🎯";
+}
+
+function closeReaction(){
+    clearTimeout(reactionTimeout);
+    reactionTimeout = null;
+
+    waiting = false;
+    canClick = false;
+
+    const btn = document.getElementById("reactionBtn");
+    btn.disabled = false;
+
+    document.getElementById("reactionGame").style.display = "none";
+    document.getElementById("gameMenu").style.display = "block";
+}
+
+</script>
+
+<div id="snakeGame" class="form-box">
+    <h3>🐍 Snake</h3>
+
+    <button class="logout" onclick="closeSnake()">Quitter</button>
+
+    <canvas id="snakeCanvas" width="300" height="300"
+        style="background:#111; border-radius:10px;"></canvas>
+
+    <p>Score : <strong id="snakeScore">0</strong></p>
+</div>
+
+<audio id="eatSound"
+src="https://assets.mixkit.co/sfx/preview/mixkit-arcade-game-jump-coin-216.wav">
+</audio>
+
+<audio id="deadSound"
+src="https://assets.mixkit.co/sfx/preview/mixkit-player-losing-or-failing-2042.wav">
+</audio>
+
+<div id="clickerGame" class="form-box">
+    <h3>🖱️ Clicker</h3>
+
+    <h2>💰 Points : <span id="clickerScore">0</span></h2>
+    <h4>⚡ Par seconde : <span id="clickerPerSec">0</span></h4>
+
+    <button onclick="clickerClick()" style="font-size:20px;">
+        👆 CLIQUE !
+    </button>
+
+    <hr>
+
+    <h4>🛒 Boutique</h4>
+
+    <button onclick="buyUpgrade()">
+        ➕ +1 / clic (coût : <span id="upgradeCost">10</span>)
+    </button>
+
+    <button onclick="buyAuto()">
+        🤖 +1 / sec (coût : <span id="autoCost">25</span>)
+    </button>
+
+    <hr>
+
+    <button class="logout" onclick="closeClicker()">Quitter</button>
+</div>
+
+<div id="memoryGame" class="form-box">
+    <h3>🧠 Memory</h3>
+
+    <p>⏱️ Coups : <strong id="memoryMoves">0</strong></p>
+
+    <div id="memoryGrid"
+         style="display:grid;
+                grid-template-columns:repeat(4,1fr);
+                gap:10px;
+                margin:15px auto;
+                max-width:260px;">
+    </div>
+
+    <button class="logout" onclick="closeMemory()">Quitter</button>
+</div>
+
+<div id="reactionGame" class="form-box" style="display:none; text-align:center;">
+    <h3>⚡ Test de réflexes</h3>
+
+    <p id="reactionStatus">Clique quand l'écran devient vert</p>
+
+    <button id="reactionBtn"
+    onclick="reactionClick()"
+    style="width:200px; height:120px; font-size:18px;">
+    Attends...
+    </button>
+
+    <p>⏱️ Temps : <strong id="reactionTime">--</strong> ms</p>
+    <p>🏆 Meilleur : <strong id="reactionBest">--</strong> ms</p>
+
+    <button onclick="startReaction()">🔄 Rejouer</button>
+    <button class="logout" onclick="closeReaction()">Quitter</button>
+</div>
+
+</body>
+</html>
